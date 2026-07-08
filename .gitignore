@@ -1,0 +1,99 @@
+# ===============================
+# Java / Spring Boot / Maven
+# ===============================
+
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Maven wrapper
+.mvn/wrapper/maven-wrapper.jar
+
+# Logs
+*.log
+logs/
+
+# ===============================
+# IDEs
+# ===============================
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# VS Code
+.vscode/
+
+# ===============================
+# Sistema operacional
+# ===============================
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+
+# Linux
+*~
+
+# ===============================
+# Variáveis de ambiente / senhas
+# ===============================
+
+.env
+.env.*
+application-local.yml
+application-dev.yml
+application-prod.yml
+# Configurações locais com senha
+src/main/resources/application-local.yml
+# ===============================
+# Banco de dados local
+# ===============================
+
+*.db
+*.sqlite
+*.sqlite3
+
+# ===============================
+# Angular / Node
+# ===============================
+
+node_modules/
+dist/
+.angular/
+.cache/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===============================
+# Testes / cobertura
+# ===============================
+
+coverage/
+.nyc_output/
+
+# ===============================
+# Arquivos temporários
+# ===============================
+
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
