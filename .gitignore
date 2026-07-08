@@ -8,9 +8,6 @@ target/
 *.war
 *.ear
 
-# Maven wrapper
-.mvn/wrapper/maven-wrapper.jar
-
 # Logs
 *.log
 logs/
@@ -50,16 +47,15 @@ Desktop.ini
 *~
 
 # ===============================
-# Variáveis de ambiente / senhas
+# Configurações locais / senhas
 # ===============================
 
 .env
 .env.*
-application-local.yml
-application-dev.yml
-application-prod.yml
-# Configurações locais com senha
 src/main/resources/application-local.yml
+src/main/resources/application-dev.yml
+src/main/resources/application-prod.yml
+
 # ===============================
 # Banco de dados local
 # ===============================
