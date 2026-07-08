@@ -7,6 +7,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import com.jamersom.sistemanotas.dto.MediaResponseDTO;
 
 import java.util.List;
 
@@ -77,6 +78,21 @@ public class NotaController {
         );
 
         return ResponseEntity.ok(notas);
+    }
+
+    @GetMapping("/media/aluno/{alunoId}/disciplina/{disciplinaId}/bimestre/{bimestre}")
+    public ResponseEntity<MediaResponseDTO> calcularMedia(
+            @PathVariable Long alunoId,
+            @PathVariable Long disciplinaId,
+            @PathVariable Integer bimestre
+    ) {
+        MediaResponseDTO media = notaService.calcularMediaPorAlunoDisciplinaBimestre(
+                alunoId,
+                disciplinaId,
+                bimestre
+        );
+
+        return ResponseEntity.ok(media);
     }
 
     @PutMapping("/{id}")

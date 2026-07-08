@@ -9,6 +9,9 @@ import com.jamersom.sistemanotas.repository.AlunoRepository;
 import com.jamersom.sistemanotas.repository.DisciplinaRepository;
 import com.jamersom.sistemanotas.repository.NotaRepository;
 import org.springframework.stereotype.Service;
+import com.jamersom.sistemanotas.dto.MediaResponseDTO;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -139,6 +142,68 @@ public class NotaService {
         }
 
         notaRepository.deleteById(id);
+    }
+
+    public MediaResponseDTO calcularMediaPorAlunoDisciplinaBimestre(
+            Long alunoId,
+            Long disciplinaId,
+            Integer bimestre
+    ) {
+        Aluno aluno = alunoRepository.findById(alunoId)
+                .orElseThrow(() -> new RuntimeException("Aluno não encontrado."));
+
+        Disciplina disciplina = disciplinaRepository.findById(disciplinaId)
+                .orElseThrow(() -> new RuntimeException("Disciplina não encontrada."));
+
+        if (bimestre < 1 || bimestre > 4) {
+            throw new RuntimeException("O bimestre deve ser entre 1 e 4.");
+        }
+
+        List<Nota> notas = notaRepository.findByAlunoIdAndDisciplinaIdAndBimestre(
+                alunoId,
+                disciplinaId,
+                bimestre
+        );
+
+        if (notas.isEmpty()) {
+            throw new RuntimeException("Não existem notas cadastradas para esse aluno, disciplina e bimestre.");
+        }
+
+        BigDecimal soma = notas.stream()
+                .map(Nota::getValor)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        BigDecimal media = soma.divide(
+                BigDecimal.valueOf(notas.size()),
+                2,
+                RoundingMode.HALF_UP
+        );
+
+        String situacao = definirSituacao(media);
+
+        return new MediaResponseDTO(
+                aluno.getId(),
+                aluno.getNomeCompleto(),
+                disciplina.getId(),
+                disciplina.getNome(),
+                bimestre,
+                media,
+                situacao,
+                notas.size()
+        );
+    }
+
+    private String definirSituacao(BigDecimal media) {
+
+        if (media.compareTo(BigDecimal.valueOf(7.0)) >= 0) {
+            return "APROVADO";
+        }
+
+        if (media.compareTo(BigDecimal.valueOf(5.0)) >= 0) {
+            return "RECUPERACAO";
+        }
+
+        return "REPROVADO";
     }
 
     private NotaResponseDTO converterParaResponseDTO(Nota nota) {
